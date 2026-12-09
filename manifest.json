@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "X 动图下载",
+  "version": "1.0.0",
+  "description": "在 X 帖子的动图上右键，将它保存为 GIF。",
+  "minimum_chrome_version": "116",
+  "permissions": ["contextMenus", "downloads", "offscreen"],
+  "host_permissions": ["https://video.twimg.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://*.x.com/*", "https://twitter.com/*", "https://*.twitter.com/*"],
+      "js": ["media.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
